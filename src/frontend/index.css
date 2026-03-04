@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ──────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/assets/fonts/CrimsonPro.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ──────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Core palette — deep sacred night */
+    --background:        0.10 0.018 285;
+    --foreground:        0.96 0.012 65;
+
+    --card:              0.14 0.025 285;
+    --card-foreground:   0.96 0.012 65;
+
+    --popover:           0.16 0.025 285;
+    --popover-foreground: 0.96 0.012 65;
+
+    /* Saffron / deep orange — primary action */
+    --primary:           0.68 0.19  45;
+    --primary-foreground: 0.10 0.018 285;
+
+    /* Muted indigo */
+    --secondary:         0.22 0.04  285;
+    --secondary-foreground: 0.92 0.01 65;
+
+    --muted:             0.18 0.03  285;
+    --muted-foreground:  0.62 0.04  285;
+
+    /* Gold accent */
+    --accent:            0.82 0.18  85;
+    --accent-foreground: 0.10 0.018 285;
+
+    --destructive:       0.58 0.22  25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border:            0.28 0.04  285;
+    --input:             0.22 0.04  285;
+    --ring:              0.68 0.19  45;
+
+    /* Charts */
+    --chart-1: 0.68 0.19 45;
+    --chart-2: 0.82 0.18 85;
+    --chart-3: 0.55 0.18 300;
+    --chart-4: 0.65 0.20 160;
+    --chart-5: 0.72 0.15 25;
+
+    /* Sidebar */
+    --sidebar:                   0.12 0.022 285;
+    --sidebar-foreground:        0.96 0.012 65;
+    --sidebar-primary:           0.68 0.19  45;
+    --sidebar-primary-foreground: 0.10 0.018 285;
+    --sidebar-accent:            0.22 0.04  285;
+    --sidebar-accent-foreground: 0.92 0.01  65;
+    --sidebar-border:            0.28 0.04  285;
+    --sidebar-ring:              0.68 0.19  45;
+
+    /* Custom sacred tokens */
+    --saffron:       0.68 0.19 45;
+    --gold:          0.82 0.18 85;
+    --deep-indigo:   0.22 0.055 285;
+    --lotus-pink:    0.78 0.14 355;
+    --sacred-cream:  0.95 0.025 85;
+    --divine-glow:   0.75 0.22 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+  }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────── */
+@layer utilities {
+  @keyframes accordion-down {
+    from { height: 0 }
+    to   { height: var(--radix-accordion-content-height) }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height) }
+    to   { height: 0 }
+  }
+  @keyframes offering-ripple {
+    0%   { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2.8); opacity: 0; }
+  }
+  @keyframes golden-pulse {
+    0%, 100% { box-shadow: 0 0 12px 2px oklch(0.82 0.18 85 / 0.4); }
+    50%       { box-shadow: 0 0 32px 8px oklch(0.82 0.18 85 / 0.85); }
+  }
+  @keyframes float-up {
+    0%   { transform: translateY(0px); opacity: 1; }
+    100% { transform: translateY(-60px); opacity: 0; }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes divine-glow-anim {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+  }
+  @keyframes chant-highlight {
+    0%   { background-color: oklch(0.82 0.18 85 / 0); }
+    40%  { background-color: oklch(0.82 0.18 85 / 0.18); }
+    100% { background-color: oklch(0.82 0.18 85 / 0); }
+  }
+
+  .animate-offering-ripple {
+    animation: offering-ripple 0.8s ease-out forwards;
+  }
+  .animate-golden-pulse {
+    animation: golden-pulse 2s ease-in-out infinite;
+  }
+  .animate-float-up {
+    animation: float-up 1.2s ease-out forwards;
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.82 0.18 85 / 0) 0%,
+      oklch(0.82 0.18 85 / 0.3) 50%,
+      oklch(0.82 0.18 85 / 0) 100%
+    );
+    background-size: 200% auto;
+    animation: shimmer 2s linear infinite;
+  }
+  .animate-divine-glow {
+    animation: divine-glow-anim 3s ease-in-out infinite;
+  }
+  .animate-chant {
+    animation: chant-highlight 1.5s ease-in-out forwards;
+  }
+
+  /* Sacred ornamental divider */
+  .divider-sacred {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .divider-sacred::before,
+  .divider-sacred::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(0.82 0.18 85 / 0.6),
+      transparent
+    );
+  }
+}
